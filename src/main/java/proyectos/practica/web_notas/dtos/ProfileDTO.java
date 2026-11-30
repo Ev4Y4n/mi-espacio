@@ -29,7 +29,7 @@ public class ProfileDTO {
 	
 	private List<MovieDTO> movies = new ArrayList<>();
 
-	private List<SerieDTO> series = new ArrayList<>();
+	private List<SeriesDTO> series = new ArrayList<>();
 
 	private List<VideogameDTO> videogames = new ArrayList<>();
 	

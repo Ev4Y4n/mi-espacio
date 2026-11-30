@@ -66,12 +66,14 @@
 					</div>
 				</div>
 			</div>
+			<div th:replace="~{dashboard/modals/new-item-modal :: new-item-modal}"></div>
 		</main>
 	</div>
 </div>
 
 <!-- JS de Tabler (incluye Bootstrap): necesario para el botón del menú -->
 <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/js/tabler.min.js"></script>
+<script th:src="@{/js/dashboard.js}"></script>
 </body>
 
 </html>
