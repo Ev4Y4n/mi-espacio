@@ -4,9 +4,11 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+import lombok.Data;
 import proyectos.practica.web_notas.dtos.enums.GenreENUM;
 import proyectos.practica.web_notas.dtos.enums.StatusENUM;
 
+@Data
 public class MovieDTO {
 
 	private Integer id;
@@ -19,15 +21,15 @@ public class MovieDTO {
 
 	private List<GenreENUM> genres;
 
-	private List<StatusENUM> status;
+	private StatusENUM status;
 
 	private BigDecimal rating;
 	
 	private String comment;
 
-	private LocalDate addDate;
+	private LocalDate startDate;
 
-	private Boolean ended;
+	private LocalDate endDate;
 	
 	private Boolean favorite;
 

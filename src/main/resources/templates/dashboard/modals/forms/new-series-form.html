@@ -1,12 +1,68 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <body>
-	<form  th:fragment="new-series-form" data-type="series" action="#" method="post">
+	<form  th:fragment="new-series-form"  action="@{/series}" th:object="${series}" method="post" enctype="multipart/form-data">
 		<div class="modal-body" id="newItemModalBody">
 			<div class="mb-3">
-				<label class="form-label" th:text="'Title'">Title</label> 
-				<input type="text" class="form-control" id="series-title" name="title" placeholder="Series title" required />
+				<label class="form-label" for="series-title" >Title<span class="text-danger">*</span></label>
+				<input type="text" class="form-control" id="series-name" th:field="*{name}" placeholder="Book title" required />
 			</div>
+			<div class="mb-3">
+				<label class="form-label" for="series-director">Director<span class="text-danger">*</span></label>
+				<input type="text" class="form-control" id="series-director" th:field="*{director}" placeholder="Director" required />
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="series-cover">Cover</label>
+				<input type="file" class="form-control" id="series-cover" name="image" accept="image/*" />
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="series-comment">Comment</label>
+				<textarea class="form-control" id="series-comment" th:field="*{comment}" placeholder="Comment" required></textarea>
+			</div>
+			<div class="mb-3">
+			    <label class="form-label" for="genres">Genres<span class="text-danger">*</span></label>
+			    <select class="form-select"id="genres"th:field="*{genres}" multiple required>
+			        <option th:each="g : ${genres}"th:value="${g}"th:text="${g}">Genres</option>
+			    </select>
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="series-status">Status<span class="text-danger">*</span></label>
+				<select class="form-select" id="series-status" th:field="*{status}" required>
+					<option value="" >Selecciona un estado</option>
+					<option th:each="s : ${statuses}" th:value="${s}" th:text="${s}">Estado</option>
+				</select>
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="series-season">Season</label>
+				<input type="number" class="form-control" id="series-season" th:field="*{season}"  required></input>
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="series-episode">Episode</label>
+				<input type="number" class="form-control" id="series-episode" th:field="*{episode}"  required></input>
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="series-start-date">Start Date</label>
+				<input type="date" class="form-control" id="series-start-date" th:field="*{startDate}"></input>
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="series-end-date">End Date</label>
+				<input type="date" class="form-control" id="series-end-date" th:field="*{endDate}"></input>
+			</div>
+			<div class="mb-3">
+    			<label class="form-label">Rating</label>
+			    <div class="rating">
+			        <input type="radio" id="star5" th:field="*{rating}" value="5">
+			        <label for="star5">★</label>
+			        <input type="radio" id="star4" th:field="*{rating}" value="4">
+			        <label for="star4">★</label>
+			        <input type="radio" id="star3" th:field="*{rating}" value="3">
+			        <label for="star3">★</label>
+			        <input type="radio" id="star2" th:field="*{rating}" value="2">
+			        <label for="star2">★</label>
+			        <input type="radio" id="star1" th:field="*{rating}" value="1">
+			        <label for="star1">★</label>
+			    </div>
+		    </div>
 		</div>
 		<div class="modal-footer">
 		<button type="button" class="btn me-auto" data-bs-dismiss="modal">Cancel</button>

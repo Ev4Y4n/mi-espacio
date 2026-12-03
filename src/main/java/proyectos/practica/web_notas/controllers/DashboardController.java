@@ -12,6 +12,7 @@ import proyectos.practica.web_notas.dtos.BookDTO;
 import proyectos.practica.web_notas.dtos.MovieDTO;
 import proyectos.practica.web_notas.dtos.SeriesDTO;
 import proyectos.practica.web_notas.dtos.VideogameDTO;
+import proyectos.practica.web_notas.dtos.enums.GenreENUM;
 import proyectos.practica.web_notas.dtos.enums.StatusENUM;
 
 @Controller
@@ -44,10 +45,11 @@ public class DashboardController {
 	
 	@GetMapping("/items/new/{type}")
 	public String newItemForm(@PathVariable String type, Model model) {
+		model.addAttribute("statuses", StatusENUM.values());
+		model.addAttribute("genres", GenreENUM.values());
 		switch (type) {
 			case "book":
 				model.addAttribute("book", new BookDTO());
-				model.addAttribute("statuses", StatusENUM.values());
 				return "dashboard/modals/forms/new-book-form :: new-book-form";
 			case "movie":
 				model.addAttribute("movie", new MovieDTO());

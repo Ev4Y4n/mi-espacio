@@ -10,15 +10,25 @@ modalEl.addEventListener("show.bs.modal", async (event) => {
 	
 	modalTitle.textContent = title;
 	modalBody.innerHTML = '<div class="modal-body text-center"><div class="spinner-border"></div></div>';
-	console.log("modalBody", modalBody);
 
 	try {
 		const response = await fetch(url);
 		if (!response.ok) throw new Error(response.status);
 		modalBody.innerHTML = await response.text();
+		const genresSelect = document.getElementById("genres");
+		if (genresSelect) {
+		    new TomSelect(genresSelect, {
+		        plugins: ['remove_button'],
+		        maxOptions: 100,
+		        create: false,
+		        placeholder: "Search genres..."
+		    });
+		}
+		
 	} catch (error) {
 		console.error(error);
 		modalBody.innerHTML = '<div class="modal-body text-danger">No se pudo cargar el formulario.</div>';
 	}
 
 });
+

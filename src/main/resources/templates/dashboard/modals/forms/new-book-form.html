@@ -4,11 +4,11 @@
 	<form th:fragment="new-book-form" th:action="@{/books}" th:object="${book}" method="post" enctype="multipart/form-data">
 		<div class="modal-body">
 			<div class="mb-3">
-				<label class="form-label" for="book-title">Title</label>
+				<label class="form-label" for="book-title" >Title<span class="text-danger">*</span></label>
 				<input type="text" class="form-control" id="book-name" th:field="*{name}" placeholder="Book title" required />
 			</div>
 			<div class="mb-3">
-				<label class="form-label" for="book-author">Author</label>
+				<label class="form-label" for="book-author">Author<span class="text-danger">*</span></label>
 				<input type="text" class="form-control" id="book-author" th:field="*{author}" placeholder="Author" required />
 			</div>
 			<div class="mb-3">
@@ -17,15 +17,44 @@
 			</div>
 			<div class="mb-3">
 				<label class="form-label" for="book-comment">Comment</label>
-				<textarea class="form-control" id="book-comment" th:field="*{comment}" placeholder="Comment"></textarea>
+				<textarea class="form-control" id="book-comment" th:field="*{comment}" placeholder="Comment" required></textarea>
 			</div>
 			<div class="mb-3">
-				<label class="form-label" for="book-status">Status</label>
-				<select class="form-select" id="book-status" th:field="*{status}">
-					<option value="" disabled>Selecciona un estado</option>
+			    <label class="form-label" for="genres">Genres<span class="text-danger">*</span></label>
+			    <select class="form-select"id="genres"th:field="*{genres}" multiple required>
+			        <option th:each="g : ${genres}"th:value="${g}"th:text="${g}">Genres</option>
+			    </select>
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="book-status">Status<span class="text-danger">*</span></label>
+				<select class="form-select" id="book-status" th:field="*{status}" required>
+					<option value="" >Selecciona un estado</option>
 					<option th:each="s : ${statuses}" th:value="${s}" th:text="${s}">Estado</option>
 				</select>
 			</div>
+			<div class="mb-3">
+				<label class="form-label" for="book-start-date">Start Date</label>
+				<input type="date" class="form-control" id="book-start-date" th:field="*{startDate}"></input>
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="book-end-date">End Date</label>
+				<input type="date" class="form-control" id="book-end-date" th:field="*{endDate}"></input>
+			</div>
+			<div class="mb-3">
+    			<label class="form-label">Rating</label>
+			    <div class="rating">
+			        <input type="radio" id="star5" th:field="*{rating}" value="5">
+			        <label for="star5">★</label>
+			        <input type="radio" id="star4" th:field="*{rating}" value="4">
+			        <label for="star4">★</label>
+			        <input type="radio" id="star3" th:field="*{rating}" value="3">
+			        <label for="star3">★</label>
+			        <input type="radio" id="star2" th:field="*{rating}" value="2">
+			        <label for="star2">★</label>
+			        <input type="radio" id="star1" th:field="*{rating}" value="1">
+			        <label for="star1">★</label>
+			    </div>
+		    </div>
 		</div>
 		<div class="modal-footer">
 			<button type="button" class="btn me-auto" data-bs-dismiss="modal">Cancel</button>
@@ -33,5 +62,4 @@
 		</div>
 	</form>
 </body>
-
 </html>

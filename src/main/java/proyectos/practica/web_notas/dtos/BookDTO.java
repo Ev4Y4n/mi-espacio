@@ -27,19 +27,10 @@ public class BookDTO {
 
 	private String comment;
 
-	private LocalDate addDate;
-
-	private Boolean ended;
+	private LocalDate startDate;
+	
+	private LocalDate endDate;
 
 	private Boolean favorite;
-
-	/*
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-*/
+	
 }
