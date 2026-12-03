@@ -7,34 +7,67 @@
 <title>Mi Espacio</title>
 
 <!-- Tabler (el que realmente usan tus clases: navbar-vertical, row-cards, card-body...) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler.min.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
-<link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler.min.css" />
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+<link
+	href="https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap"
+	rel="stylesheet">
 <link rel="stylesheet" th:href="@{/css/base-colors.css}" />
 <link rel="stylesheet" th:href="@{/css/dashboard.css}" />
 
 </head>
- 
+
 <body>
-<div class="page">
-	<div th:replace="~{dashboard/nav-bar.html :: nav_bar}"></div>
-	<!-- Contenido -->
-	<div class="page-wrapper">
-		<!-- Banner -->
-		<div class="position-relative w-100"
-		     th:style="|background: url('@{/img/mi-espacio-fondo.png}') center bottom / cover no-repeat; height: 12rem; image-rendering: pixelated;|">
-			<div class="position-absolute top-0 end-0 m-3" style="z-index: 2;">
-				<div th:replace="~{profile-dropdown :: profile_dropdown}"></div>
+	<div class="page">
+		<div th:replace="~{dashboard/nav-bar.html :: nav_bar}"></div>
+		<!-- Contenido -->
+		<div class="page-wrapper">
+			<!-- Banner -->
+			<div class="position-relative w-100"
+				th:style="|background: url('@{/img/mi-espacio-fondo.png}') center bottom / cover no-repeat; height: 12rem; image-rendering: pixelated;|">
+				<div class="position-absolute top-0 end-0 m-3" style="z-index: 2;">
+					<div th:replace="~{profile-dropdown :: profile_dropdown}"></div>
+				</div>
 			</div>
+			<main class="page-body">
+				<div class="container-fluid">
+					<h1>COLECION</h1>
+					<div class="card">
+						<div class="card-header">
+							<ul class="nav nav-tabs card-header-tabs" data-bs-toggle="tabs">
+								<li class="nav-item"><a href="#tabs-books" class="nav-link active" data-bs-toggle="tab">
+									<i class="ti ti-books"></i> Books</a></li>
+								<li class="nav-item"><a href="#tabs-movies" class="nav-link" data-bs-toggle="tab">
+									<i class="ti ti-movie"></i>Movies</a></li>
+								<li class="nav-item"><a href="#tabs-series" class="nav-link" data-bs-toggle="tab">
+									<i class="ti ti-device-tv"></i>Series</a></li>
+								<li class="nav-item"><a href="#tabs-videogames" class="nav-link" data-bs-toggle="tab">
+									<i class="ti ti-device-gamepad-2"></i>Videogames</a></li>
+							</ul>
+						</div>
+						<div class="card-body">
+							<div class="tab-content">
+				            	<div th:replace="~{collections/books-tab :: books_tab}"></div>
+				            	<div th:replace="~{collections/movies-tab :: movies_tab}"></div>
+				            	<div th:replace="~{collections/series-tab :: series_tab}"></div>
+				            	<div th:replace="~{collections/videogames-tab :: videogames_tab}"></div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+				
+				
+				
+
+			</main>
 		</div>
-		<main class="page-body" >
-			<div class="container-xl">
-			<h1>COLECION</h1>
-			</div>
-			
-		</main>
 	</div>
-</div>
+	<script
+		src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/js/tabler.min.js"></script>
+
 </body>
 
 </html>
