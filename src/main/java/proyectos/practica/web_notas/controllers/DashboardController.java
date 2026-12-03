@@ -12,6 +12,7 @@ import proyectos.practica.web_notas.dtos.BookDTO;
 import proyectos.practica.web_notas.dtos.MovieDTO;
 import proyectos.practica.web_notas.dtos.SeriesDTO;
 import proyectos.practica.web_notas.dtos.VideogameDTO;
+import proyectos.practica.web_notas.dtos.enums.StatusENUM;
 
 @Controller
 @RequestMapping("")
@@ -46,6 +47,7 @@ public class DashboardController {
 		switch (type) {
 			case "book":
 				model.addAttribute("book", new BookDTO());
+				model.addAttribute("statuses", StatusENUM.values());
 				return "dashboard/modals/forms/new-book-form :: new-book-form";
 			case "movie":
 				model.addAttribute("movie", new MovieDTO());
